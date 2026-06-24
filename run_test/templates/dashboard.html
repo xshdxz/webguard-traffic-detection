@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>URL 检测 | 钓鱼检测控制台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="app-body">
+  <header class="topbar glass">
+    <div>
+      <p class="label">当前登录</p>
+      <strong>{{ username }}</strong>
+    </div>
+    <div class="topbar-actions">
+      <button id="logoutBtn" class="btn-ghost">退出登录</button>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <section class="panel glass detector-panel">
+      <h1>实时 URL 钓鱼检测</h1>
+      <p class="muted">
+        粘贴或输入 URL，系统将自动防抖并实时检测。
+      </p>
+
+      <label for="urlInput">目标 URL</label>
+      <input
+        id="urlInput"
+        type="url"
+        placeholder="https://example.com/login"
+        spellcheck="false"
+        autocomplete="off"
+      >
+
+      <div class="row">
+        <button id="scanBtn" class="btn-primary">立即检测</button>
+        <span id="statusText" class="status">空闲</span>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <h2>检测结果</h2>
+      <div id="resultBox" class="result-card neutral">
+        <p class="kicker">暂无检测任务</p>
+        <h3>等待输入 URL</h3>
+        <p class="muted">风险评分和特征信号会展示在这里。</p>
+      </div>
+      <ul id="reasonsList" class="signal-list"></ul>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

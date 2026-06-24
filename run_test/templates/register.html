@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>用户注册 | 钓鱼检测控制台</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-card glass">
+      <div class="badge">新用户注册</div>
+      <h1>创建检测账号</h1>
+      <p class="muted">注册成功后将自动登录并进入控制台。</p>
+
+      <form id="registerForm" class="form-stack">
+        <label for="username">用户名</label>
+        <input id="username" name="username" type="text" autocomplete="username" required>
+
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" required>
+
+        <label for="confirmPassword">确认密码</label>
+        <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+
+        <button type="submit" class="btn-primary">注册并登录</button>
+      </form>
+
+      <div id="registerMsg" class="notice" aria-live="polite"></div>
+      <p class="switch-link">已有账号？<a href="/login">去登录</a></p>
+      <p class="tip">用户名规则：3-32 位，字母/数字/下划线。</p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const msg = document.getElementById("registerMsg");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      msg.textContent = "注册中...";
+      msg.className = "notice";
+
+      const payload = {
+        username: form.username.value.trim(),
+        password: form.password.value,
+        confirm_password: form.confirmPassword.value
+      };
+
+      try {
+        const response = await fetch("/register", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+
+        if (response.ok && data.ok) {
+          msg.textContent = "注册成功，正在跳转...";
+          msg.className = "notice ok";
+          window.location.href = "/dashboard";
+          return;
+        }
+
+        msg.textContent = data.message || "注册失败。";
+        msg.className = "notice err";
+      } catch (error) {
+        msg.textContent = "网络异常，请重试。";
+        msg.className = "notice err";
+      }
+    });
+  </script>
+</body>
+</html>
+
